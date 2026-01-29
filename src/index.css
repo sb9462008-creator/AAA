@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+.crosshair-blink {
+  cursor: crosshair;
+}
+
+.crosshair-blink .blink-text {
+  position: relative;
+  animation: blinkIdle 30s infinite;
+}
+
+.crosshair-blink:hover .blink-text {
+  animation: blinkHover 0.25s steps(10) infinite;
+}
+
+/* Idle subtle flicker */
+@keyframes blinkIdle {
+  0%, 100% { opacity: 1; }
+  98% { opacity: 0.9; }
+  99% { opacity: 0.6; }
+}
+
+/* Hover glitch blink */
+@keyframes blinkHover {
+  0% { opacity: 1; }
+  50% { opacity: 0.2; }
+  100% { opacity: 1; }
+}
+
